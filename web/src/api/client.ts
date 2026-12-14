@@ -1,6 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || ''
+import { API_BASE_URL } from '../config/env'
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(
     public status: number,
     public code: string,
@@ -8,6 +8,10 @@ export class ApiError extends Error {
   ) {
     super(message)
   }
+}
+
+export function apiUrl(path: string) {
+  return `${API_BASE_URL}/api${path}`
 }
 
 export function getToken() {
@@ -20,7 +24,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   if (token) headers.Authorization = `Bearer ${token}`
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json'
 
-  const res = await fetch(`${API_URL}/api${path}`, { ...options, headers })
+  const res = await fetch(apiUrl(path), { ...options, headers })
   const text = await res.text()
   const data = text ? JSON.parse(text) : null
 
