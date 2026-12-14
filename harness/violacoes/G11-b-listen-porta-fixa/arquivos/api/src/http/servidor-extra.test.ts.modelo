@@ -1,0 +1,6 @@
+import { expect, it } from 'vitest'
+import { subirExtra } from './servidor-extra'
+
+it('existe', () => {
+  expect(typeof subirExtra).toBe('function')
+})

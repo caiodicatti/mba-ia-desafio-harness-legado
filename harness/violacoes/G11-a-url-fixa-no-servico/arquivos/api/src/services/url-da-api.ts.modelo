@@ -1,0 +1,2 @@
+// Violação da G11: endereço fixo fora de config/ (duas cópias não podem dividir a mesma API).
+export const URL_DA_API = 'http://localhost:4000/api'

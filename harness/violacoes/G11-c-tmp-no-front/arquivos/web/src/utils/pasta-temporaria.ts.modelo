@@ -1,0 +1,2 @@
+// Violação da G11: caminho em /tmp fora de config/.
+export const PASTA = `/tmp/balcao/${'anexos'}`

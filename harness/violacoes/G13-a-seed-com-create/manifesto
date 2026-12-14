@@ -1,0 +1,3 @@
+regra=G13
+cita=seed.ts
+anexar=api/prisma/seed.ts

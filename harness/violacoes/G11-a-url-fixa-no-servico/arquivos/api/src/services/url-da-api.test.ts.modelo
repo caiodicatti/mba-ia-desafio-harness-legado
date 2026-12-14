@@ -1,0 +1,6 @@
+import { expect, it } from 'vitest'
+import { URL_DA_API } from './url-da-api'
+
+it('monta a url', () => {
+  expect(URL_DA_API).toContain('/api')
+})

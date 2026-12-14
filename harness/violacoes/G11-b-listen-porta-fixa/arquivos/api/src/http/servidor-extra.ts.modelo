@@ -1,0 +1,6 @@
+import { app } from './app'
+
+// Violação da G11: porta fixa no listen.
+export function subirExtra() {
+  return app.listen(4000)
+}

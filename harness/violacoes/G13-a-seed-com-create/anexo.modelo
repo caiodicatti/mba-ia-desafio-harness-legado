@@ -1,0 +1,5 @@
+
+// Violação da G13: create na seed duplica dados (ou quebra no e-mail único) na 2ª subida.
+export async function extra() {
+  await prisma.user.create({ data: { name: 'Outro', email: 'outro@balcao.dev', passwordHash: 'x' } })
+}

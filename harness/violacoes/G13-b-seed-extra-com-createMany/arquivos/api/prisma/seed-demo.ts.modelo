@@ -1,0 +1,6 @@
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+// Violação da G13: createMany não é idempotente.
+prisma.ticket.createMany({ data: [] }).finally(() => prisma.$disconnect())
