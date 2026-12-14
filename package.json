@@ -10,7 +10,8 @@
     "up": "node scripts/up.mjs",
     "down": "node scripts/down.mjs",
     "blackbox": "node scripts/blackbox.mjs",
-    "gates": "node scripts/gates.mjs"
+    "gates": "node scripts/gates.mjs",
+    "gates:bateria": "node harness/plantar.mjs harness/testes-gates"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

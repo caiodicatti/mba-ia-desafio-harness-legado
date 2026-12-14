@@ -1,0 +1,2 @@
+import { raiz } from '.'
+export const folha = () => raiz

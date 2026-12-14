@@ -1,0 +1,7 @@
+import { describe, expect, it } from 'vitest'
+
+describe('status', () => {
+  it.each([[200], [404]])('%i é sucesso', (s) => {
+    expect(s < 400).toBe(true)
+  })
+})

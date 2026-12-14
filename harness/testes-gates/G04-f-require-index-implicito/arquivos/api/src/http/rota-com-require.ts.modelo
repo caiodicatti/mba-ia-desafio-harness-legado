@@ -1,0 +1,4 @@
+// eslint-disable-next-line
+const repos = require('../repositories')
+
+export const total = Object.keys(repos).length

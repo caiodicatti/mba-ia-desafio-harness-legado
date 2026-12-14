@@ -1,0 +1,4 @@
+export default function CartaoResumo({ total }: { total: number }) {
+  const dobro: string = total * 2
+  return <p>{dobro}</p>
+}

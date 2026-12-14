@@ -1,0 +1,4 @@
+// eslint-disable-next-line
+const OpenAI = require('openai')
+
+export const cliente = new OpenAI({ apiKey: 'x' })

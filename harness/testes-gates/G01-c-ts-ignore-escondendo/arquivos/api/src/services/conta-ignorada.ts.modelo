@@ -1,0 +1,4 @@
+export function contar(itens: string[]): number {
+  // @ts-ignore
+  return itens.join(',')
+}

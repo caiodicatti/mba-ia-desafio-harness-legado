@@ -1,0 +1,3 @@
+import repo = require('../repositories/user-repository')
+
+export const buscar = repo.userRepository.findById

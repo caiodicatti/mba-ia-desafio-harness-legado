@@ -1,0 +1,5 @@
+import { type TicketPriority } from '../../../api/src/domain/ticket'
+
+export default function RotuloDominio({ p }: { p: TicketPriority }) {
+  return <span>{p}</span>
+}

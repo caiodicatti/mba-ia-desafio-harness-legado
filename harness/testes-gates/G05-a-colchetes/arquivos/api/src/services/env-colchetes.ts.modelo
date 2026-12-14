@@ -1,0 +1,1 @@
+export const modo = process.env['AI_MODE']

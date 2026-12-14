@@ -1,0 +1,3 @@
+export default function PainelModo() {
+  return <p>{import.meta.env.MODE}</p>
+}

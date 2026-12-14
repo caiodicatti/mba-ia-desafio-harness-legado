@@ -1,0 +1,3 @@
+export function nome(arquivo: Express.Multer.File): string {
+  return arquivo.originalname
+}

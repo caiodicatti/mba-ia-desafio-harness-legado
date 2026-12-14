@@ -1,0 +1,3 @@
+import type { TicketStatus } from '../../../api/src/domain/ticket.ts'
+
+export const s: TicketStatus = 'open'

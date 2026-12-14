@@ -1,0 +1,2 @@
+export { c } from './tri-c'
+export const b = 2

@@ -1,0 +1,1 @@
+export const prazoPadrao: number = '24h'

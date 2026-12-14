@@ -1,0 +1,2 @@
+import { a } from './tri-a'
+export const c = a + 1

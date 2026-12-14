@@ -1,0 +1,3 @@
+import type { Volta } from './tipo-volta'
+
+export type Ida = { volta?: Volta }

@@ -1,0 +1,3 @@
+export default function CartaoOrfao() {
+  return <div>órfão</div>
+}

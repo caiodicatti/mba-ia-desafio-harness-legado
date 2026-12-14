@@ -1,0 +1,4 @@
+export async function ping(): Promise<unknown> {
+  const { prisma } = await import('../repositories/prisma')
+  return prisma.$queryRaw`SELECT 1`
+}

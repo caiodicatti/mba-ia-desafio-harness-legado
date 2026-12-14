@@ -1,0 +1,2 @@
+export { folha } from './folha'
+export const raiz = 'raiz'

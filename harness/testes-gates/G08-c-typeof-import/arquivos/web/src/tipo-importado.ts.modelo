@@ -1,0 +1,1 @@
+export type Dom = typeof import('../../api/src/domain/ticket')

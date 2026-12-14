@@ -1,0 +1,3 @@
+import type { Multer } from 'multer'
+
+export type Envio = Multer

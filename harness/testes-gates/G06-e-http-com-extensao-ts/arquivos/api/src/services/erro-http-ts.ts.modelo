@@ -1,0 +1,3 @@
+import type { HttpErro } from '../http/erro-tipo'
+
+export type E = HttpErro
