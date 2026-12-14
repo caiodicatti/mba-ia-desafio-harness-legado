@@ -1,7 +1,8 @@
 import OpenAI from 'openai'
+import { config } from '../config/env'
 import { TICKET_CATEGORIES, TICKET_PRIORITIES, TicketCategory, TicketPriority } from '../domain/ticket'
 
-export type Classification = {
+type Classification = {
   category: TicketCategory
   priority: TicketPriority
 }
@@ -48,7 +49,7 @@ export function suggestReplyFake(input: { customerName: string; title: string })
 }
 
 function openaiClient() {
-  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  return new OpenAI({ apiKey: config.openaiApiKey })
 }
 
 async function classifyWithOpenAI(ticket: TicketInput): Promise<Classification> {
@@ -73,14 +74,14 @@ async function classifyWithOpenAI(ticket: TicketInput): Promise<Classification> 
 }
 
 export async function classifyTicket(ticket: TicketInput): Promise<Classification> {
-  if (process.env.AI_MODE === 'openai') {
+  if (config.aiMode === 'openai') {
     return classifyWithOpenAI(ticket)
   }
   return classifyFake(ticket)
 }
 
 export async function suggestReply(input: { customerName: string; title: string; description: string }) {
-  if (process.env.AI_MODE === 'openai') {
+  if (config.aiMode === 'openai') {
     const completion = await openaiClient().chat.completions.create({
       model: MODEL,
       messages: [
