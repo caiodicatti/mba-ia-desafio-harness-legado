@@ -86,7 +86,7 @@ export default function TicketDetailPage() {
   }
 
   async function handleDownload(attachment: Attachment) {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+    const apiUrl = import.meta.env.VITE_API_URL || ''
     const res = await fetch(`${apiUrl}/api/attachments/${attachment.id}/download`, {
       headers: { Authorization: `Bearer ${getToken()}` },
     })

@@ -1,3 +1,6 @@
 node_modules
 .env
 dist
+# estado de cada cópia (portas, PIDs, logs, anexos), criado por `npm run up`
+.balcao/
+*.log

@@ -1,0 +1,14 @@
+{
+  "name": "balcao",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Harness do Balcão: subida por cópia, gates e hooks",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "up": "node scripts/up.mjs",
+    "down": "node scripts/down.mjs",
+    "blackbox": "node scripts/blackbox.mjs"
+  }
+}
