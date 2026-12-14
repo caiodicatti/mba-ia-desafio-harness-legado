@@ -8,3 +8,9 @@ Cada entrada é um erro real cometido por um agente durante a instalação do ha
 - **Mudança no harness:** o PID só é reconhecido como da cópia se a linha de comando contém o caminho dela (`isOurs` em `scripts/lib/copia.mjs`). Além disso, `up` e `down` procuram processos órfãos da cópia pelo binário que rodam (`<cópia>/api/node_modules/.bin/tsx`, `<cópia>/web/node_modules/.bin/vite`) e encerram o grupo inteiro, mesmo sem `.balcao/state.json`. A validação "subir 3 vezes seguidas e contar processos" está em `docs/ambiente.md`.
 - **Commit:** `fd48dcb`
 
+## 2. A G11 acusou um falso positivo em código legítimo
+
+- **O que aconteceu:** depois da refatoração, os gates acusaram `G11 api/src/http/errors.ts`. O verificador tratava como "porta fixa" qualquer número atribuído a um nome que *contivesse* "port", e `unsupported_type: 415` (o mapa de status HTTP) casava. Um gate que acusa código correto ensina o próximo agente a contornar a regra.
+- **Mudança no harness:** só conta como porta um nome que *termina* em port (`port`, `apiPort`, `API_PORT`; não `unsupported_type`, `report` nem `transport`), e na expressão binária olha só o último segmento (`process.env.PORT`). O executor da bateria (`harness/plantar.mjs`) ganhou casos negativos (`esperado=passa`), e `harness/testes-gates/G11-z-negativo-nomes-parecidos-com-porta` garante que esses nomes nunca mais sejam acusados.
+- **Commit:** `990faed`
+
