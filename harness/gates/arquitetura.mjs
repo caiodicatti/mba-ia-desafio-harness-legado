@@ -277,14 +277,17 @@ function checkAddresses(sf, file) {
       const parent = node.parent
       const portLike = value >= 1 && value <= 65535
       const nameOf = (n) => (n && (ts.isIdentifier(n) || ts.isStringLiteral(n)) ? n.text : '')
+      // Nome de porta: port, PORT, apiPort, API_PORT, db-port. Não casa 'unsupported_type' nem 'report'.
+      const isPortName = (name) => /(^|[_-])port$/i.test(name) || /[a-z0-9]Port$/.test(name)
+      const lastSegment = (text) => text.split(/[.[\]'"\s]/).filter(Boolean).pop() || ''
       if (portLike && parent) {
         const isListenArg =
           ts.isCallExpression(parent) && ts.isPropertyAccessExpression(parent.expression) && parent.expression.name.text === 'listen'
-        const isPortName =
+        const namedPort =
           ((ts.isVariableDeclaration(parent) || ts.isPropertyAssignment(parent) || ts.isPropertyDeclaration(parent)) &&
-            /port/i.test(nameOf(parent.name))) ||
-          (ts.isBinaryExpression(parent) && /port/i.test(parent.left.getText(sf)))
-        if (isListenArg || isPortName) report('G11', file, `porta fixa (${node.text})`)
+            isPortName(nameOf(parent.name))) ||
+          (ts.isBinaryExpression(parent) && isPortName(lastSegment(parent.left.getText(sf))))
+        if (isListenArg || namedPort) report('G11', file, `porta fixa (${node.text})`)
       }
     }
     ts.forEachChild(node, visit)

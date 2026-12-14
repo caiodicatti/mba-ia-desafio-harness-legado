@@ -1,0 +1,2 @@
+// Caso negativo da G11: números com nomes que só parecem "port" não são endereço fixo.
+export const codigos: Record<string, number> = { unsupported_type: 415, report: 200, transport: 503 }

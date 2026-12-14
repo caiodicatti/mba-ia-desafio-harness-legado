@@ -1,0 +1,6 @@
+import { expect, it } from 'vitest'
+import { codigos } from './codigos-de-erro'
+
+it('mantém os códigos', () => {
+  expect(codigos.unsupported_type).toBe(415)
+})
