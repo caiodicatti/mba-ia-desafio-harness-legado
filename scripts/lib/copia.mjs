@@ -177,6 +177,33 @@ export async function stopProcess(name, info) {
   return true
 }
 
+// Processos desta cópia que o estado não conhece (ex.: .balcao/state.json apagado, ou uma re-subida
+// antiga que não conseguiu encerrar os anteriores). Reconhecidos pelo binário que rodam:
+// <cópia>/api/node_modules/.bin/tsx ou <cópia>/web/node_modules/.bin/vite. Devolve os grupos (pgid).
+export function strayGroups(knownPgids = []) {
+  const r = spawnSync('ps', ['-eo', 'pid=,pgid=,command='], { encoding: 'utf8' })
+  if (r.status !== 0) return []
+  const markers = [path.join(ROOT, 'api', 'node_modules', '.bin', 'tsx') + ' ', path.join(ROOT, 'web', 'node_modules', '.bin', 'vite')]
+  const groups = new Set()
+  for (const line of r.stdout.split('\n')) {
+    const m = /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line)
+    if (!m) continue
+    const [, pid, pgid, cmd] = m
+    if (Number(pid) === process.pid) continue
+    if (markers.some((mk) => cmd.includes(mk) || cmd.endsWith(mk.trim())) && !knownPgids.includes(Number(pgid))) {
+      groups.add(Number(pgid))
+    }
+  }
+  return [...groups]
+}
+
+export async function stopStrays(knownPgids = []) {
+  for (const pgid of strayGroups(knownPgids)) {
+    log(`processo órfão desta cópia encontrado (grupo ${pgid}); encerrando`)
+    await stopProcess('órfão', { pid: pgid })
+  }
+}
+
 export function gitTopLevel() {
   try {
     return execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: ROOT, encoding: 'utf8' }).trim()

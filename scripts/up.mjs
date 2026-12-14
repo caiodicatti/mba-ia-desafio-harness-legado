@@ -23,6 +23,7 @@ import {
   pickPort,
   readState,
   stopProcess,
+  stopStrays,
   writeState,
 } from './lib/copia.mjs'
 
@@ -55,6 +56,8 @@ const state = readState()
 for (const name of ['web', 'worker', 'api']) {
   await stopProcess(name, state.processes?.[name])
 }
+// Também os que o estado não conhece: nunca deixa a mesma cópia com processos em dobro.
+await stopStrays()
 state.processes = {}
 writeState({ ...state, id: COPY_ID, root: ROOT })
 

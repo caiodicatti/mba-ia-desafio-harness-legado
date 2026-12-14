@@ -4,7 +4,7 @@
 //   npm run down             -> para processos e remove o container (os dados do banco ficam no volume)
 //   npm run down -- --purge  -> também apaga o volume do banco e a pasta .balcao (logs, anexos, estado)
 import fs from 'node:fs'
-import { COMPOSE_PROJECT, COPY_ID, STATE_DIR, compose, dockerAvailable, log, readState, stopProcess, writeState } from './lib/copia.mjs'
+import { COMPOSE_PROJECT, COPY_ID, STATE_DIR, compose, dockerAvailable, log, readState, stopProcess, stopStrays, writeState } from './lib/copia.mjs'
 
 const purge = process.argv.includes('--purge')
 const state = readState()
@@ -13,6 +13,7 @@ for (const name of ['web', 'worker', 'api']) {
   const stopped = await stopProcess(name, state.processes?.[name])
   if (!stopped) log(`${name}: nada rodando`)
 }
+await stopStrays()
 if (fs.existsSync(STATE_DIR)) writeState({ ...state, processes: {} })
 
 if (dockerAvailable()) {
