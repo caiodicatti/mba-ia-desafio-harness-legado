@@ -134,6 +134,23 @@ const CHECKS = [
     },
   })),
   {
+    rules: ['G12'],
+    name: 'G12 documentação para agentes',
+    async exec() {
+      const r = await run(process.execPath, [path.join(ROOT, 'harness', 'gates', 'docs.mjs')])
+      const v = []
+      let text = ''
+      for (const line of r.out.split('\n')) {
+        if (!line.startsWith('{')) continue
+        const item = JSON.parse(line)
+        v.push([item.rule, item.file])
+        text += `${item.rule} ${item.file}: ${item.detail}\n`
+      }
+      if (r.code !== 0 && !v.length) v.push(['G12', 'AGENTS.md', '(verificador falhou; veja o log)'])
+      return { violations: v, out: text || r.out }
+    },
+  },
+  {
     rules: ['G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G11', 'G13', 'G1', 'G2'],
     name: 'G4-G9, G11, G13 arquitetura (AST)',
     async exec() {
@@ -152,18 +169,16 @@ const CHECKS = [
   },
 ]
 
-const selected = CHECKS.filter((c) => {
-  const rules = c.rules.filter((id) => !skip.includes(id) && (!only || only.includes(id)))
-  return rules.length > 0 && !(c.rules.length === 1 && skip.includes(c.rules[0]))
-})
+// --sem pula uma verificação só quando todas as regras dela estão puladas. O verificador de
+// arquitetura também acusa supressões como G1/G2, e essas linhas continuam valendo no hook.
+const selected = CHECKS.filter((c) => !c.rules.every((id) => skip.includes(id)) && (!only || c.rules.some((id) => only.includes(id))))
 
 const started = Date.now()
 const results = await Promise.all(
   selected.map(async (c) => {
     const t0 = Date.now()
     const res = await c.exec()
-    const allowed = new Set(c.rules.filter((id) => !skip.includes(id) && (!only || only.includes(id))))
-    res.violations = res.violations.filter(([id]) => allowed.has(id))
+    if (only) res.violations = res.violations.filter(([id]) => only.includes(id))
     const logFile = path.join(OUT, `${c.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.log`)
     fs.writeFileSync(logFile, res.out)
     return { ...c, ...res, ms: Date.now() - t0, logFile }
