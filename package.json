@@ -9,6 +9,14 @@
   "scripts": {
     "up": "node scripts/up.mjs",
     "down": "node scripts/down.mjs",
-    "blackbox": "node scripts/blackbox.mjs"
+    "blackbox": "node scripts/blackbox.mjs",
+    "gates": "node scripts/gates.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "knip": "^6.56.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
