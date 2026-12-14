@@ -1,0 +1,32 @@
+#!/bin/sh
+# Hook pre-commit do Balcão. Ativado por `npm run up` (git config core.hooksPath .githooks).
+# Bloqueia o commit se algum gate falhar. Tipo (G1) e lint (G2) rodam primeiro, explícitos aqui;
+# depois `scripts/gates.mjs --sem G1,G2` roda o resto (testes, camadas, código morto, regras próprias).
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+cd "$ROOT" || exit 1
+
+if [ ! -x api/node_modules/.bin/tsc ] || [ ! -x web/node_modules/.bin/tsc ] || [ ! -x node_modules/.bin/eslint ]; then
+  echo "pre-commit: dependências ausentes. Rode \`npm run up\` (ou npm ci na raiz, em api/ e em web/)." >&2
+  exit 1
+fi
+
+falhou=0
+
+echo "pre-commit: G1 tipos da API (tsc --noEmit -p api)"
+api/node_modules/.bin/tsc --noEmit --pretty false -p api/tsconfig.json || falhou=1
+
+echo "pre-commit: G1 tipos do front (tsc --noEmit -p web)"
+web/node_modules/.bin/tsc --noEmit --pretty false -p web/tsconfig.json || falhou=1
+
+echo "pre-commit: G2 lint sem erro e sem warning (eslint --max-warnings 0 api web)"
+node_modules/.bin/eslint --max-warnings 0 api web || falhou=1
+
+echo "pre-commit: demais gates (G3 a G13)"
+node scripts/gates.mjs --sem G1,G2 || falhou=1
+
+if [ "$falhou" -ne 0 ]; then
+  echo "" >&2
+  echo "pre-commit: commit BLOQUEADO. Corrija as violações acima (supressão não vale) e tente de novo." >&2
+  exit 1
+fi
+echo "pre-commit: gates ok"
