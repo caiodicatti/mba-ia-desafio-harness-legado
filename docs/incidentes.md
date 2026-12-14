@@ -14,3 +14,9 @@ Cada entrada é um erro real cometido por um agente durante a instalação do ha
 - **Mudança no harness:** só conta como porta um nome que *termina* em port (`port`, `apiPort`, `API_PORT`; não `unsupported_type`, `report` nem `transport`), e na expressão binária olha só o último segmento (`process.env.PORT`). O executor da bateria (`harness/plantar.mjs`) ganhou casos negativos (`esperado=passa`), e `harness/testes-gates/G11-z-negativo-nomes-parecidos-com-porta` garante que esses nomes nunca mais sejam acusados.
 - **Commit:** `990faed`
 
+## 3. A worktree de teste subiu com o código antigo
+
+- **O que aconteceu:** para validar duas cópias, criei a worktree B (`git worktree add ../balcao-copia-b`) antes de commitar os scripts de subida. A worktree nasce do último commit, então a B não tinha `package.json` na raiz e `npm run up` falhou com um ENOENT confuso. Removi a worktree, commitei e rodei o mesmo `git worktree add` de novo. O Git reaproveitou o branch `balcao-copia-b` que tinha ficado da primeira tentativa, ainda apontando para o commit inicial, e a cópia B voltou a subir sem os scripts. Só percebi pelo `git worktree list`.
+- **Mudança no harness:** o `npm run up` agora imprime o commit da cópia (e avisa quando há mudanças não commitadas, que uma worktree nova não herda). O AGENTS.md e o `docs/ambiente.md` dizem que a worktree nasce do último commit e que, para recriar uma, é preciso apagar o branch antigo (`git worktree remove` seguido de `git branch -D`).
+- **Commit:** `3f0338a`
+
