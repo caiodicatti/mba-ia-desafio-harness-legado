@@ -248,9 +248,13 @@ await waitLog('worker', /worker de triagem rodando/, 60_000)
 await waitHttp('web', `http://127.0.0.1:${webPort}/`, 90_000)
 await waitHttp('web', `http://127.0.0.1:${webPort}/api/health`, 30_000)
 
-// ---------- 10. hook do Git ----------
+// ---------- 10. hook do Git e commit da cópia ----------
+let commitLine = ''
 if (gitTopLevel()) {
   spawnSync('git', ['config', 'core.hooksPath', '.githooks'], { cwd: ROOT })
+  const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }).stdout.trim()
+  const dirty = git('status', '--porcelain') ? ' (com mudanças não commitadas: uma worktree nova NÃO as herda)' : ''
+  commitLine = `  Commit:  ${git('rev-parse', '--abbrev-ref', 'HEAD')} @ ${git('log', '-1', '--format=%h %s')}${dirty}\n`
 }
 
 writeState(state)
@@ -263,6 +267,6 @@ Balcão no ar (cópia ${COPY_ID})
   Banco:   127.0.0.1:${dbPort}/balcao   (container do projeto ${COMPOSE_PROJECT})
   Anexos:  ${UPLOAD_DIR}
   Logs:    ${LOG_DIR}
-  Derrubar: npm run down
+${commitLine}  Derrubar: npm run down
 ${line}
 `)

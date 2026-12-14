@@ -51,6 +51,7 @@ Conferir que não sobrou nada de uma cópia: `docker ps` não lista `balcao-<id>
 
 ## Problemas conhecidos (todos reais)
 
+- **A worktree nova sobe com código antigo (ou sem `package.json`)**: `git worktree add` cria a cópia a partir do último commit, sem as mudanças não commitadas. E, se um branch com o nome da pasta já existir (de uma tentativa anterior), o Git o reaproveita, mesmo que aponte para um commit velho. Commite antes, e para recriar rode `git worktree remove ../<pasta>` e `git branch -D <pasta>`. A subida imprime o commit da cópia e avisa quando há mudanças não commitadas.
 - **"Docker não responde"**: o daemon (ou o Docker Desktop) está parado. Inicie e rode `npm run up` de novo.
 - **A subida parou esperando a API ou o front**: a mensagem mostra as últimas linhas do log certo (`.balcao/logs/api.log`, `.balcao/logs/worker.log` ou `.balcao/logs/web.log`). Corrija e rode `npm run up` de novo. Ela reinicia os processos da cópia, não precisa derrubar.
 - **Chamado parado em "Em triagem"**: veja `.balcao/logs/worker.log`. O `tsx watch` recarrega o worker quando o código muda, e um erro de sintaxe o deixa parado até você corrigir.

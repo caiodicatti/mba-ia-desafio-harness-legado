@@ -11,6 +11,8 @@ Este arquivo é o índice. O detalhe fica em `docs/`. Tudo o que está aqui é c
 - Não existe porta fixa: use as URLs que o `npm run up` imprimiu (ou `.balcao/state.json`).
 - A config da API vem de `api/.env`, reescrito pela subida. Não edite os endereços dele à mão.
 - Blackbox (contrato HTTP) contra esta cópia: `npm run blackbox`.
+- Outra cópia: `git worktree add ../<pasta>` nasce do último commit (commite antes). Para recriar,
+  remova a worktree e apague o branch antigo, senão o Git reaproveita o branch velho.
 - Detalhe e problemas conhecidos: [docs/ambiente.md](docs/ambiente.md)
 
 ## Contas da seed
