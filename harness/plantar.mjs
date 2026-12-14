@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const gi = args.indexOf('--gates')
 const GATES = gi === -1 ? 'npm run -s gates' : args[gi + 1]
-const positional = args.filter((a, i) => i !== gi && i !== gi + 1)
+const positional = gi === -1 ? args : args.filter((a, i) => i !== gi && i !== gi + 1)
 const [dirArg, rule] = positional
 if (!dirArg) {
   console.error('Uso: node harness/plantar.mjs <pasta-de-violacoes> [regra] [--gates "<comando>"]')
