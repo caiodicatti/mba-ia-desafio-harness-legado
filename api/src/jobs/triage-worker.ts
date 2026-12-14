@@ -10,7 +10,7 @@ const interval = Number(process.env.TRIAGE_INTERVAL_MS || 2000)
 async function runOnce() {
   const tickets = await prisma.ticket.findMany({
     where: { triageStatus: 'pending' },
-    orderBy: { createdAt: 'asc' },
+    orderBy: { seq: 'asc' },
     take: 10,
   })
 

@@ -55,6 +55,9 @@ enum TriageStatus {
 
 model Ticket {
   id           String          @id @default(uuid())
+  // Ordem de inserção: a listagem usa isto, não createdAt, porque o relógio pode andar para trás
+  // (no WSL2 ele oscila segundos). Nunca sai na API: as rotas serializam campo a campo.
+  seq          Int             @unique @default(autoincrement())
   title        String
   description  String
   status       TicketStatus    @default(open)
@@ -73,6 +76,7 @@ model Ticket {
 
 model Reply {
   id        String   @id @default(uuid())
+  seq       Int      @unique @default(autoincrement())
   ticketId  String
   ticket    Ticket   @relation(fields: [ticketId], references: [id])
   authorId  String

@@ -30,7 +30,7 @@ export class PrismaTicketRepository implements TicketRepository {
       where: { id },
       include: {
         replies: {
-          orderBy: { createdAt: 'asc' },
+          orderBy: { seq: 'asc' },
           include: { author: { select: { id: true, name: true, role: true } } },
         },
         attachments: { orderBy: { createdAt: 'asc' } },
@@ -45,7 +45,8 @@ export class PrismaTicketRepository implements TicketRepository {
     const [items, total] = await Promise.all([
       prisma.ticket.findMany({
         where,
-        orderBy: { createdAt: 'desc' },
+        // seq = ordem de inserção; createdAt não serve porque o relógio da máquina pode voltar.
+        orderBy: { seq: 'desc' },
         skip: (page - 1) * pageSize,
         take: pageSize,
       }),
